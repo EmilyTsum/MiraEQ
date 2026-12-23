@@ -32,7 +32,7 @@ static void read_params(const plugin *p, mq_params *e)
 {
     float v[MQC_NUM_INPUTS];
     for (int i = 0; i < MQC_NUM_INPUTS; i++)
-        v[i] = ctl(p, i, mq_port_defaults[i]);
+        v[i] = p->ctl[i] ? *p->ctl[i] : mq_port_defaults[i];
     mq_params_from_controls(e, v);
 }
 
@@ -125,7 +125,7 @@ static void run(LV2_Handle h, uint32_t frames)
         if (!p->in[k] || !p->out[k])
             return;
 
-    int enabled = ctl(p, MQC_ENABLED, mq_port_defaults[MQC_ENABLED]) >= 0.5f;
+    int enabled = mq_control_is_enabled(ctl(p, MQC_ENABLED, mq_port_defaults[MQC_ENABLED]));
     float volume = ctl(p, MQC_VOLUME, mq_port_defaults[MQC_VOLUME]);
 
     uint32_t offset = 0;

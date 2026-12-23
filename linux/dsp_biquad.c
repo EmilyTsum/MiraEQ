@@ -1,14 +1,11 @@
 #include "dsp_internal.h"
 
-static float fminf_s(float a, float b) { return b < a ? b : a; }
-static float fmaxf_s(float a, float b) { return b > a ? b : a; }
-
 mq_bqf mq_lowpass_biquad(float rate, float cutoff, float q)
 {
-    float c = fminf_s(fmaxf_s(cutoff, 20.0f), rate * 0.45f);
+    float c = mq_clampf(cutoff, 20.0f, rate * 0.45f);
     float omega = 2.0f * SWIFT_FLOAT_PI * c / rate;
     float sn = sinf(omega), cs = cosf(omega);
-    float alpha = sn / (2.0f * fmaxf_s(q, 0.1f));
+    float alpha = sn / (2.0f * mq_maxf(q, 0.1f));
     float a0 = 1.0f + alpha;
     return (mq_bqf){
         ((1.0f - cs) * 0.5f) / a0,
@@ -21,10 +18,10 @@ mq_bqf mq_lowpass_biquad(float rate, float cutoff, float q)
 
 mq_bqf mq_bandpass_biquad(float rate, float center, float q)
 {
-    float c = fminf_s(fmaxf_s(center, 40.0f), rate * 0.45f);
+    float c = mq_clampf(center, 40.0f, rate * 0.45f);
     float omega = 2.0f * SWIFT_FLOAT_PI * c / rate;
     float sn = sinf(omega), cs = cosf(omega);
-    float alpha = sn / (2.0f * fmaxf_s(q, 0.1f));
+    float alpha = sn / (2.0f * mq_maxf(q, 0.1f));
     float a0 = 1.0f + alpha;
     return (mq_bqf){ alpha / a0, 0.0f, -alpha / a0, (-2.0f * cs) / a0, (1.0f - alpha) / a0 };
 }
@@ -32,7 +29,7 @@ mq_bqf mq_bandpass_biquad(float rate, float center, float q)
 float mq_one_pole_alpha(float cutoff, float rate, float lo, float hi)
 {
     float w = 2.0f * SWIFT_FLOAT_PI * cutoff;
-    return fminf_s(fmaxf_s(w / (w + rate), lo), hi);
+    return mq_clampf(w / (w + rate), lo, hi);
 }
 
 mq_bqd mq_eq_band(int type, double rate, double f, double gain, double bw)

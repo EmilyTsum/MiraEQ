@@ -1,9 +1,20 @@
 #include "dsp_internal.h"
 
+/* Slots in mq_state.xo_z: each crossover band uses two cascaded biquads. */
+enum {
+    MQ_XO_LP1_A = 0, MQ_XO_LP1_B,
+    MQ_XO_HP1_A, MQ_XO_HP1_B,
+    MQ_XO_LP2_A, MQ_XO_LP2_B,
+    MQ_XO_HP2_A, MQ_XO_HP2_B,
+    MQ_XO_AP2,
+    MQ_XO_SLOTS
+};
+_Static_assert(MQ_XO_SLOTS == 9, "xo_z slot count mismatch");
+
 void mq_derive_limiter(mq_config *c, float rate, const mq_params *e)
 {
-    double attack = isfinite(e->limiter_attack) ? fmin(fmax(e->limiter_attack, 0.001), 0.03) : 0.003;
-    double release = isfinite(e->limiter_release) ? fmin(fmax(e->limiter_release, 0.001), 0.06) : 0.024;
+    double attack = mq_finite_clamped_d(e->limiter_attack, 0.003, 0.001, 0.03);
+    double release = mq_finite_clamped_d(e->limiter_release, 0.024, 0.001, 0.06);
     int la = (int)lround(attack * rate);
     c->lookahead = la < 1 ? 1 : la > MQ_MAX_LOOKAHEAD ? MQ_MAX_LOOKAHEAD : la;
     c->release_coef = exp(-1.0 / (release * rate));
@@ -12,8 +23,8 @@ void mq_derive_limiter(mq_config *c, float rate, const mq_params *e)
 
     c->harmonics_after_eq = e->harmonics_after_eq != 0;
     c->mb_enabled = e->mb_enabled != 0;
-    double f1 = isfinite(e->mb_xover[0]) ? fmin(fmax(e->mb_xover[0], 40.0), 1000.0) : 200.0;
-    double f2 = isfinite(e->mb_xover[1]) ? fmin(fmax(e->mb_xover[1], 1000.0), 12000.0) : 3000.0;
+    double f1 = mq_finite_clamped_d(e->mb_xover[0], 200.0, 40.0, 1000.0);
+    double f2 = mq_finite_clamped_d(e->mb_xover[1], 3000.0, 1000.0, 12000.0);
     f2 = fmax(fmin(f2, rate * 0.45), f1 * 2.0);
     c->xo_lp1 = mq_eq_band(MQ_LP, rate, f1, 0.0, 1.0);
     c->xo_hp1 = mq_eq_band(MQ_HP, rate, f1, 0.0, 1.0);
@@ -21,8 +32,8 @@ void mq_derive_limiter(mq_config *c, float rate, const mq_params *e)
     c->xo_hp2 = mq_eq_band(MQ_HP, rate, f2, 0.0, 1.0);
     c->xo_ap2 = mq_allpass_band(rate, f2);
     for (int b = 0; b < MQ_MB_BANDS; b++) {
-        float thr = isfinite(e->mb_threshold[b]) ? fminf(fmaxf(e->mb_threshold[b], -40.0f), 0.0f) : 0.0f;
-        double rel = isfinite(e->mb_release[b]) ? fmin(fmax(e->mb_release[b], 0.005), 0.5) : 0.1;
+        float thr = mq_finite_clamped(e->mb_threshold[b], 0.0f, -40.0f, 0.0f);
+        double rel = mq_finite_clamped_d(e->mb_release[b], 0.1, 0.005, 0.5);
         c->mb_threshold[b] = powf(10.0f, thr / 20.0f);
         c->mb_release_coef[b] = exp(-1.0 / (rel * rate));
     }
@@ -82,6 +93,11 @@ float mq_lim_step(mq_lim *l, int L, int slot, double release_coef, float ceiling
     return g > 1.0f ? 1.0f : g;
 }
 
+static double xo_4th(const mq_bqd *q, double za[2], double zb[2], double x)
+{
+    return mq_bq_d(q, zb, mq_bq_d(q, za, x));
+}
+
 void mq_multiband_frame(mq_state *s, float *frame, int slot)
 {
     const mq_config *c = &s->cfg;
@@ -99,11 +115,11 @@ void mq_multiband_frame(mq_state *s, float *frame, int slot)
     float peak[MQ_MB_BANDS] = { 0 };
     for (int k = 0; k < ch; k++) {
         double x = frame[k];
-        double low = mq_bq_d(&c->xo_lp1, s->xo_z[1][k], mq_bq_d(&c->xo_lp1, s->xo_z[0][k], x));
-        double rest = mq_bq_d(&c->xo_hp1, s->xo_z[3][k], mq_bq_d(&c->xo_hp1, s->xo_z[2][k], x));
-        double mid = mq_bq_d(&c->xo_lp2, s->xo_z[5][k], mq_bq_d(&c->xo_lp2, s->xo_z[4][k], rest));
-        double high = mq_bq_d(&c->xo_hp2, s->xo_z[7][k], mq_bq_d(&c->xo_hp2, s->xo_z[6][k], rest));
-        low = mq_bq_d(&c->xo_ap2, s->xo_z[8][k], low);
+        double low = xo_4th(&c->xo_lp1, s->xo_z[MQ_XO_LP1_A][k], s->xo_z[MQ_XO_LP1_B][k], x);
+        double rest = xo_4th(&c->xo_hp1, s->xo_z[MQ_XO_HP1_A][k], s->xo_z[MQ_XO_HP1_B][k], x);
+        double mid = xo_4th(&c->xo_lp2, s->xo_z[MQ_XO_LP2_A][k], s->xo_z[MQ_XO_LP2_B][k], rest);
+        double high = xo_4th(&c->xo_hp2, s->xo_z[MQ_XO_HP2_A][k], s->xo_z[MQ_XO_HP2_B][k], rest);
+        low = mq_bq_d(&c->xo_ap2, s->xo_z[MQ_XO_AP2][k], low);
         band[0][k] = (float)low;
         band[1][k] = (float)mid;
         band[2][k] = (float)high;
@@ -133,7 +149,7 @@ void mq_multiband_frame(mq_state *s, float *frame, int slot)
 
 void mq_flush_xo_state(mq_state *s)
 {
-    for (int i = 0; i < 9; i++)
+    for (int i = 0; i < MQ_XO_SLOTS; i++)
         for (int k = 0; k < s->channels; k++) {
             s->xo_z[i][k][0] = mq_flush_d(s->xo_z[i][k][0]);
             s->xo_z[i][k][1] = mq_flush_d(s->xo_z[i][k][1]);

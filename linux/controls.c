@@ -63,8 +63,8 @@ void mq_params_from_controls(mq_params *p, const float *v)
     p->limiter_release = s[MQC_LIMITER_RELEASE] / 1000.0f;
     p->limiter_ceiling = powf(10.0f, fminf(s[MQC_LIMITER_CEILING], 0.0f) / 20.0f);
 
-    p->harmonics_after_eq = s[MQC_HARMONICS_AFTER_EQ] >= 0.5f;
-    p->mb_enabled = s[MQC_MB_ENABLED] >= 0.5f;
+    p->harmonics_after_eq = mq_control_is_enabled(s[MQC_HARMONICS_AFTER_EQ]);
+    p->mb_enabled = mq_control_is_enabled(s[MQC_MB_ENABLED]);
     p->mb_xover[0] = s[MQC_MB_XOVER_LOW];
     p->mb_xover[1] = s[MQC_MB_XOVER_HIGH];
     if (p->mb_xover[1] <= p->mb_xover[0])
@@ -103,13 +103,8 @@ int mq_control_parse_assignment(const char *arg, int *out_idx, float *out_val)
     int idx = mq_control_index(name);
     if (idx < 0)
         return -1;
-    const char *vstr = eq + 1;
-    if (*vstr == '\0')
-        return -1;
-    errno = 0;
-    char *end = NULL;
-    float v = strtof(vstr, &end);
-    if (end == vstr || *end != '\0' || errno == ERANGE || !isfinite(v))
+    float v = 0.0f;
+    if (mq_parse_float(eq + 1, &v) != 0)
         return -1;
     *out_idx = idx;
     *out_val = mq_control_sanitize(idx, v, mq_port_defaults[idx]);

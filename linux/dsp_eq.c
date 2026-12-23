@@ -18,7 +18,7 @@ void mq_derive_eq(mq_config *c, float rate, const mq_params *e)
             isfinite(e->band_bw[i]) ? e->band_bw[i] : 1.0
         );
     }
-    double preamp = isfinite(e->preamp) ? fmin(fmax(e->preamp, -48.0), 24.0) : 0.0;
+    double preamp = mq_finite_clamped_d(e->preamp, 0.0, -48.0, 24.0);
     c->eq_gain = pow(10.0, preamp / 20.0);
 }
 
@@ -39,10 +39,7 @@ void mq_process_eq_block(mq_state *s, float *block, int frames)
                 if (!(c->eq_active_mask & (1u << b)))
                     continue;
                 const mq_bqd *q = &c->eq[b];
-                double y = q->b0 * v + s->eq_z1[b][k];
-                s->eq_z1[b][k] = q->b1 * v - q->a1 * y + s->eq_z2[b][k];
-                s->eq_z2[b][k] = q->b2 * v - q->a2 * y;
-                v = y;
+                v = mq_bq_step_d(q, &s->eq_z1[b][k], &s->eq_z2[b][k], v);
             }
             block[f * ch + k] = (float)v;
         }

@@ -17,19 +17,6 @@ static int usage(const char *argv0, int code)
     return code;
 }
 
-static int parse_float_arg(const char *s, float *out)
-{
-    if (!s || *s == '\0')
-        return -1;
-    errno = 0;
-    char *end = NULL;
-    float v = strtof(s, &end);
-    if (end == s || *end != '\0' || errno == ERANGE || !isfinite(v))
-        return -1;
-    *out = v;
-    return 0;
-}
-
 static int parse_int_arg(const char *s, int *out, int lo, int hi)
 {
     if (!s || *s == '\0')
@@ -108,14 +95,14 @@ int main(int argc, char **argv)
             custom_only = 1;
         } else if (!strcmp(a, "--volume")) {
             float v = 0.0f;
-            if (!next || parse_float_arg(next, &v) != 0) {
+            if (!next || mq_parse_float(next, &v) != 0) {
                 fprintf(stderr, "%s: invalid --volume\n", argv[0]);
                 return 2;
             }
             controls[MQC_VOLUME] = mq_control_sanitize(MQC_VOLUME, v, mq_port_defaults[MQC_VOLUME]);
             i++;
         } else if (!strcmp(a, "--rate")) {
-            if (!next || parse_float_arg(next, &rate) != 0 || rate < 8000.0f || rate > 768000.0f) {
+            if (!next || mq_parse_float(next, &rate) != 0 || rate < 8000.0f || rate > 768000.0f) {
                 fprintf(stderr, "%s: invalid --rate (8000..768000)\n", argv[0]);
                 return 2;
             }
@@ -155,7 +142,7 @@ int main(int argc, char **argv)
     }
 
     float volume = controls[MQC_VOLUME];
-    int enabled = controls[MQC_ENABLED] >= 0.5f;
+    int enabled = mq_control_is_enabled(controls[MQC_ENABLED]);
 
     float buf[MQ_BLOCK * MQ_MAX_CHANNELS];
     float planar[MQ_MAX_CHANNELS][MQ_BLOCK];
