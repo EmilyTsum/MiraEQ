@@ -4,6 +4,8 @@ macOS menu bar system-wide audio processor with one dedicated MacBook Air Rich s
 
 Linux users can load the [MiraEQ LV2 plugin](linux/) in PipeWire or another LV2 host.
 
+※完全に個人利用を想定して作成しているので拡張性や汎用性に乏しいかもしれません。もしこのソフトを使おうとしているかたがいたのならすみません。
+
 ## Install on macOS
 
 ```sh
