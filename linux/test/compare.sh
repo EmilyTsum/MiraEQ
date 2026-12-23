@@ -1,28 +1,30 @@
 #!/bin/bash
 # Compare the C port with MiraEQ's Swift code, built from the original sources on this machine.
-#   test/compare.sh [MIRAEQ_COMMIT]      (run on the Mac; needs /opt/swift, cmake, python)
-# 1. downloads MiraEQ at the commit, extracts its config parser and effect code (test/extract.py)
+#   test/compare.sh [MIRAEQ_COMMIT]      (Linux with Swift, CMake, Ninja and Python 3)
+# 1. uses the checkout or downloads the specified commit, then extracts its config parser and effect code (test/extract.py)
 # 2. builds that with Swift and the C port with cmake
 # 3. checks the effective Rich settings agree, then renders a test signal through both
 #    (MiraEQ's own stages, 128-frame blocks) at several volumes and reports the difference.
-#    Both sides use MiraEQ's Rich profile (miraeq-render --rich); this Mac's tuning (J813_TUNING in
-#    gen-lv2.py) is listed.
+#    Both sides use MiraEQ's Rich profile (miraeq-render --rich); the j813-rich tuning is listed.
 # 4. checks the j813 additions: the multiband crossover sums back flat, and the whole chain never
 #    exceeds 0 dBFS with this Mac's tuning and with each addition switched the other way.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-commit=${1:-cf68b48c}
-work=${MIRAEQ_TEST_DIR:-$HOME/build/miraeq-test}
+commit=${1:-}
+work=${MIRAEQ_TEST_DIR:-$here/../../build/miraeq-test}
 swiftc=${SWIFTC:-/opt/swift/usr/bin/swiftc}
 mkdir -p "$work"
-if [ ! -d "$work/src-$commit" ]; then
-    mkdir -p "$work/src-$commit"
-    curl -fsSL "https://codeload.github.com/EmilyTsum/MiraEQ/tar.gz/$commit" | tar -xz -C "$work/src-$commit" --strip-components=1
+src="$here/../.."
+if [ -n "$commit" ]; then
+    src="$work/src-$commit"
+    if [ ! -d "$src" ]; then
+        mkdir -p "$src"
+        curl -fsSL "https://codeload.github.com/EmilyTsum/MiraEQ/tar.gz/$commit" | tar -xz -C "$src" --strip-components=1
+    fi
 fi
-src="$work/src-$commit"
 python3 -I "$here/extract.py" "$src" "$work/ref" >/dev/null
 cp "$here/shims.swift" "$here/main.swift" "$work/ref/"
-"$swiftc" -O -module-name MiraEQRef -o "$work/reference" "$work/ref"/*.swift 2>&1 | grep -v "^swift runtime" || true
+"$swiftc" -O -module-name MiraEQRef -o "$work/reference" "$work/ref"/*.swift
 cmake -S "$here/.." -B "$work/c" -G Ninja -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build "$work/c" >/dev/null
 preset="$src/presets/device/M5_MacBook_Air_Rich.txt"
@@ -97,6 +99,14 @@ for config in "tuning:" "harmonics before EQ:--set harmonics_after_eq=0 --set ha
     for v in 0.25 0.75 1.0; do
         # shellcheck disable=SC2086
         "$work/c/miraeq-render" $extra --volume "$v" < "$work/signal.f32" 2> "$work/c-full.log" > "$work/c-full.f32"
-        python3 -I -c 'import array,sys; a=array.array("f",open(sys.argv[1],"rb").read()); print("  %-19s volume %-4s output peak %.4f  (%s)" % (sys.argv[4], sys.argv[2], max(abs(s) for s in a), open(sys.argv[3]).read().strip()))' "$work/c-full.f32" "$v" "$work/c-full.log" "$name"
+        python3 -I - "$work/c-full.f32" "$v" "$work/c-full.log" "$name" <<'PYTHON'
+import array, math, sys
+path, volume, log, name = sys.argv[1:]
+samples = array.array("f", open(path, "rb").read())
+peak = max(abs(s) for s in samples)
+print(f"  {name:19} volume {volume:4} output peak {peak:.4f}  ({open(log).read().strip()})")
+if not all(map(math.isfinite, samples)) or peak > 1.0001:
+    sys.exit("Non-finite output or peak above 0 dBFS")
+PYTHON
     done
 done

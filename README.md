@@ -1,8 +1,10 @@
 # MiraEQ
 
-Menu bar system-wide audio processor with one dedicated MacBook Air Rich speaker engine. Captures system audio with a Core Audio process tap and applies low-frequency shaping, an 11-stage EQ, and final peak protection.
+macOS menu bar system-wide audio processor with one dedicated MacBook Air Rich speaker engine. Captures system audio with a Core Audio process tap and applies low-frequency shaping, an 11-stage EQ, and final peak protection.
 
-## Install
+Linux users can load the [MiraEQ LV2 plugin](linux/) in PipeWire or another LV2 host.
+
+## Install on macOS
 
 ```sh
 brew tap EmilyTsum/tap
@@ -15,7 +17,7 @@ MiraEQ is ad-hoc signed (not notarized). If Gatekeeper blocks the first launch:
 xattr -cr /Applications/MiraEQ.app
 ```
 
-## Features
+## macOS features
 
 - One Rich speaker preset: 55 Hz high-pass and 10 parametric EQ bands, global gain 0 dB
 - Loudness, bass harmonics/focus, low-end guard, and one final peak limiter
@@ -24,7 +26,7 @@ xattr -cr /Applications/MiraEQ.app
 - Preset files hot-reload: editing `config.txt` or any preset file re-applies the configuration immediately
 - Config and presets live in `~/.config/MiraEQ`
 
-## Build
+## Build on macOS
 
 ```sh
 scripts/build_app.sh <version>   # produces dist/MiraEQ.app and dist/MiraEQ-<version>.dmg

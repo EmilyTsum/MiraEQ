@@ -276,7 +276,7 @@ def generate(schema_path, preset_dir, rich_name, default_name):
 
     return {
         "manifest.ttl": "".join(manifest_lines),
-        "miraeq.ttl": "".join(miraeq_ttl_lines),
+        "miraeq.ttl": "".join(miraeq_ttl_lines).rstrip() + "\n",
         "ports.h": "".join(ports_h),
         "ports.c": "".join(ports_c),
         "ports.json": ports_json,
