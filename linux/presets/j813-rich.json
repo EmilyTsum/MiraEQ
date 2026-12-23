@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "name": "j813-rich",
+  "description": "Clean 5-band parametric fit of M5_MacBook_Air_Rich + J813 tuning (preserves bass warmth, tonal envelope, and dynamics without 1-octave GEQ scalloping)",
+  "extends": "miraeq-rich",
+  "overrides": {
+    "preamp": -5.5,
+    "harmonics_after_eq": 1,
+    "harmonics": 18,
+    "mb_enabled": 1,
+    "loudness": 50,
+    "mb_low_threshold": -1.0
+  },
+  "bands": [
+    {
+      "type": 2,
+      "freq": 55,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 4,
+      "freq": 250,
+      "gain": 8.5,
+      "bw": 1.0
+    },
+    {
+      "type": 1,
+      "freq": 130,
+      "gain": 4.5,
+      "bw": 1.25
+    },
+    {
+      "type": 1,
+      "freq": 1500,
+      "gain": -11.0,
+      "bw": 3.8
+    },
+    {
+      "type": 5,
+      "freq": 10000,
+      "gain": 1.2,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    },
+    {
+      "type": 0,
+      "freq": 1000,
+      "gain": 0.0,
+      "bw": 1.0
+    }
+  ]
+}

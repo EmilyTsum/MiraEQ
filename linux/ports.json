@@ -1,0 +1,690 @@
+{
+  "schema_version": 1,
+  "default_preset": "j813-rich",
+  "controls": [
+    {
+      "symbol": "volume",
+      "name": "Output volume (slider position)",
+      "min": 0.0,
+      "max": 1.0,
+      "kind": "float",
+      "scope": "runtime",
+      "default": 0.6
+    },
+    {
+      "symbol": "enabled",
+      "name": "Enabled",
+      "min": 0.0,
+      "max": 1.0,
+      "kind": "toggle",
+      "scope": "runtime",
+      "default": 1.0
+    },
+    {
+      "symbol": "loudness",
+      "name": "Loudness amount",
+      "min": 0.0,
+      "max": 100.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 50.0
+    },
+    {
+      "symbol": "harmonics",
+      "name": "Bass harmonics amount %",
+      "min": 0.0,
+      "max": 20.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 18.0
+    },
+    {
+      "symbol": "harmonics_cutoff",
+      "name": "Bass harmonics cutoff Hz",
+      "min": 50.0,
+      "max": 260.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 135.0
+    },
+    {
+      "symbol": "harmonics_speaker",
+      "name": "Bass harmonics speaker cutoff Hz",
+      "min": 40.0,
+      "max": 260.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 135.0
+    },
+    {
+      "symbol": "focus",
+      "name": "Bass focus amount",
+      "min": 0.0,
+      "max": 100.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 70.0
+    },
+    {
+      "symbol": "focus_threshold",
+      "name": "Bass focus threshold dB",
+      "min": -40.0,
+      "max": -6.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -18.0
+    },
+    {
+      "symbol": "focus_highcut",
+      "name": "Bass focus max high cut dB",
+      "min": 1.0,
+      "max": 12.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 7.0
+    },
+    {
+      "symbol": "guard",
+      "name": "Low end guard amount",
+      "min": 0.0,
+      "max": 80.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 45.0
+    },
+    {
+      "symbol": "guard_threshold",
+      "name": "Low end guard threshold dB",
+      "min": -36.0,
+      "max": -6.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -18.0
+    },
+    {
+      "symbol": "guard_cutoff",
+      "name": "Low end guard cutoff Hz",
+      "min": 90.0,
+      "max": 260.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 180.0
+    },
+    {
+      "symbol": "guard_ratio",
+      "name": "Low end guard ratio",
+      "min": 1.5,
+      "max": 12.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 4.0
+    },
+    {
+      "symbol": "guard_maxreduction",
+      "name": "Low end guard max reduction dB",
+      "min": 1.0,
+      "max": 10.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 5.0
+    },
+    {
+      "symbol": "preamp",
+      "name": "EQ global gain dB",
+      "min": -24.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -5.5
+    },
+    {
+      "symbol": "limiter_attack",
+      "name": "Limiter attack (lookahead) ms",
+      "min": 1.0,
+      "max": 30.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 3.0
+    },
+    {
+      "symbol": "limiter_release",
+      "name": "Limiter release ms",
+      "min": 1.0,
+      "max": 60.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 24.0
+    },
+    {
+      "symbol": "limiter_ceiling",
+      "name": "Limiter ceiling dB",
+      "min": -12.0,
+      "max": 0.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "harmonics_after_eq",
+      "name": "Bass harmonics after the EQ",
+      "min": 0.0,
+      "max": 1.0,
+      "kind": "toggle",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "mb_enabled",
+      "name": "Multiband limiter before the peak limiter",
+      "min": 0.0,
+      "max": 1.0,
+      "kind": "toggle",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "mb_xover_low",
+      "name": "Multiband crossover low/mid Hz",
+      "min": 40.0,
+      "max": 1000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 200.0
+    },
+    {
+      "symbol": "mb_xover_high",
+      "name": "Multiband crossover mid/high Hz",
+      "min": 1000.0,
+      "max": 12000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 3000.0
+    },
+    {
+      "symbol": "mb_low_threshold",
+      "name": "Multiband low band threshold dB",
+      "min": -40.0,
+      "max": 0.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -1.0
+    },
+    {
+      "symbol": "mb_mid_threshold",
+      "name": "Multiband mid band threshold dB",
+      "min": -40.0,
+      "max": 0.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "mb_high_threshold",
+      "name": "Multiband high band threshold dB",
+      "min": -40.0,
+      "max": 0.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -15.0
+    },
+    {
+      "symbol": "mb_low_release",
+      "name": "Multiband low band release ms",
+      "min": 5.0,
+      "max": 500.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 100.0
+    },
+    {
+      "symbol": "mb_mid_release",
+      "name": "Multiband mid band release ms",
+      "min": 5.0,
+      "max": 500.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 40.0
+    },
+    {
+      "symbol": "mb_high_release",
+      "name": "Multiband high band release ms",
+      "min": 5.0,
+      "max": 500.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 60.0
+    },
+    {
+      "symbol": "eq1_type",
+      "name": "Band 1 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 2.0
+    },
+    {
+      "symbol": "eq1_freq",
+      "name": "Band 1 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 55.0
+    },
+    {
+      "symbol": "eq1_gain",
+      "name": "Band 1 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq1_bw",
+      "name": "Band 1 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq2_type",
+      "name": "Band 2 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 4.0
+    },
+    {
+      "symbol": "eq2_freq",
+      "name": "Band 2 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 250.0
+    },
+    {
+      "symbol": "eq2_gain",
+      "name": "Band 2 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 8.5
+    },
+    {
+      "symbol": "eq2_bw",
+      "name": "Band 2 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq3_type",
+      "name": "Band 3 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq3_freq",
+      "name": "Band 3 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 130.0
+    },
+    {
+      "symbol": "eq3_gain",
+      "name": "Band 3 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 4.5
+    },
+    {
+      "symbol": "eq3_bw",
+      "name": "Band 3 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.25
+    },
+    {
+      "symbol": "eq4_type",
+      "name": "Band 4 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq4_freq",
+      "name": "Band 4 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1500.0
+    },
+    {
+      "symbol": "eq4_gain",
+      "name": "Band 4 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": -11.0
+    },
+    {
+      "symbol": "eq4_bw",
+      "name": "Band 4 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 3.8
+    },
+    {
+      "symbol": "eq5_type",
+      "name": "Band 5 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 5.0
+    },
+    {
+      "symbol": "eq5_freq",
+      "name": "Band 5 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 10000.0
+    },
+    {
+      "symbol": "eq5_gain",
+      "name": "Band 5 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.2
+    },
+    {
+      "symbol": "eq5_bw",
+      "name": "Band 5 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq6_type",
+      "name": "Band 6 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq6_freq",
+      "name": "Band 6 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq6_gain",
+      "name": "Band 6 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq6_bw",
+      "name": "Band 6 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq7_type",
+      "name": "Band 7 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq7_freq",
+      "name": "Band 7 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq7_gain",
+      "name": "Band 7 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq7_bw",
+      "name": "Band 7 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq8_type",
+      "name": "Band 8 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq8_freq",
+      "name": "Band 8 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq8_gain",
+      "name": "Band 8 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq8_bw",
+      "name": "Band 8 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq9_type",
+      "name": "Band 9 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq9_freq",
+      "name": "Band 9 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq9_gain",
+      "name": "Band 9 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq9_bw",
+      "name": "Band 9 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq10_type",
+      "name": "Band 10 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq10_freq",
+      "name": "Band 10 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq10_gain",
+      "name": "Band 10 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq10_bw",
+      "name": "Band 10 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq11_type",
+      "name": "Band 11 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq11_freq",
+      "name": "Band 11 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq11_gain",
+      "name": "Band 11 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq11_bw",
+      "name": "Band 11 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    },
+    {
+      "symbol": "eq12_type",
+      "name": "Band 12 type",
+      "min": 0.0,
+      "max": 5.0,
+      "kind": "int",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq12_freq",
+      "name": "Band 12 frequency Hz",
+      "min": 20.0,
+      "max": 20000.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1000.0
+    },
+    {
+      "symbol": "eq12_gain",
+      "name": "Band 12 gain dB",
+      "min": -96.0,
+      "max": 24.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 0.0
+    },
+    {
+      "symbol": "eq12_bw",
+      "name": "Band 12 bandwidth octaves",
+      "min": 0.05,
+      "max": 5.0,
+      "kind": "float",
+      "scope": "setting",
+      "default": 1.0
+    }
+  ]
+}

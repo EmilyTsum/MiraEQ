@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "j813-rich-legacy",
+  "description": "Original 11-band M5_MacBook_Air_Rich + J813 tuning (kept for A/B comparison)",
+  "extends": "miraeq-rich",
+  "overrides": {
+    "harmonics_after_eq": 1,
+    "harmonics": 10,
+    "mb_enabled": 1
+  }
+}

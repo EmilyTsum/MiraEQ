@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "j813-balanced",
+  "description": "Cleaner, less-scooped vocal/natural variant with the same 55 Hz speaker protection and multiband safety",
+  "extends": "miraeq-rich",
+  "overrides": {
+    "preamp": -4.5,
+    "harmonics_after_eq": 1,
+    "harmonics": 8,
+    "mb_enabled": 1
+  },
+  "bands": [
+    { "type": 2, "freq": 55, "gain": 0.0, "bw": 1.00 },
+    { "type": 4, "freq": 220, "gain": 6.0, "bw": 1.00 },
+    { "type": 1, "freq": 130, "gain": 3.5, "bw": 1.25 },
+    { "type": 1, "freq": 1500, "gain": -5.5, "bw": 3.00 },
+    { "type": 5, "freq": 10000, "gain": 1.5, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 },
+    { "type": 0, "freq": 1000, "gain": 0.0, "bw": 1.00 }
+  ]
+}
